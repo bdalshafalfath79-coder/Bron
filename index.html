@@ -7,4 +7,17 @@
 <button onclick="addComment()" style="padding:8px;">ارسال</button>
 <div id="commentList"></div>
 </div>
-<script> function showComments(){ document.getElementById('commentBox').style.display='block'; } function addComment(){ let t=document.getElementById('commentInput').value; if(t){ let d=document.createElement('p'); d.innerText=t; document.getElementById('commentList').appendChild(d); document.getElementById('commentInput').value=''; } } </script></body>
+<script> function showComments(){ document.getElementById('commentBox').style.display='block'; } function addComment(){ let t=document.getElementById('commentInput').value; if(t){ let d=document.createElement('p'); d.innerText=t; document.getElementById('commentList').appendChild(d); document.getElementById('commentInput').value=''; } } </script>function publishVideo(event){
+  let file = event.target.files[0];
+  if(!file) return;
+  let url = URL.createObjectURL(file);
+  let newVideo = document.createElement('video');
+  newVideo.src = url;
+  newVideo.controls = true;
+  newVideo.autoplay = true;
+  newVideo.loop = true;
+  newVideo.style.width = "100%";
+  newVideo.style.height = "100vh";
+  document.body.appendChild(newVideo);
+  alert("تم النشر ✅");
+}</body>
